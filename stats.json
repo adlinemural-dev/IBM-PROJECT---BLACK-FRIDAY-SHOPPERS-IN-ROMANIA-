@@ -1,0 +1,537 @@
+{
+  "theme_summary": [
+    {
+      "theme": "Barriers (non-buyers)",
+      "count": 15,
+      "mean": 19.87,
+      "median": 19.0,
+      "std": 10.63,
+      "min": 4.0,
+      "max": 44.0
+    },
+    {
+      "theme": "Budget",
+      "count": 19,
+      "mean": 363.05,
+      "median": 43.0,
+      "std": 776.93,
+      "min": 14.0,
+      "max": 2179.0
+    },
+    {
+      "theme": "Categories",
+      "count": 11,
+      "mean": 22.14,
+      "median": 17.0,
+      "std": 13.43,
+      "min": 3.5,
+      "max": 51.0
+    },
+    {
+      "theme": "Channels",
+      "count": 20,
+      "mean": 29.2,
+      "median": 27.5,
+      "std": 23.28,
+      "min": 1.0,
+      "max": 70.0
+    },
+    {
+      "theme": "Discount expectations",
+      "count": 12,
+      "mean": 41.75,
+      "median": 43.0,
+      "std": 17.74,
+      "min": 13.0,
+      "max": 72.0
+    },
+    {
+      "theme": "Expectations for BF",
+      "count": 7,
+      "mean": 26.71,
+      "median": 19.0,
+      "std": 23.65,
+      "min": 7.0,
+      "max": 77.0
+    },
+    {
+      "theme": "Information sources",
+      "count": 21,
+      "mean": 44.9,
+      "median": 45.0,
+      "std": 20.62,
+      "min": 6.0,
+      "max": 76.0
+    },
+    {
+      "theme": "Payments (NETOPIA)",
+      "count": 18,
+      "mean": 58.83,
+      "median": 16.5,
+      "std": 96.81,
+      "min": 1.4,
+      "max": 400.0
+    },
+    {
+      "theme": "Planning horizon",
+      "count": 7,
+      "mean": 33.34,
+      "median": 4.1,
+      "std": 38.8,
+      "min": 3.7,
+      "max": 86.0
+    },
+    {
+      "theme": "Purchase intent",
+      "count": 15,
+      "mean": 41.33,
+      "median": 34.0,
+      "std": 27.43,
+      "min": 6.0,
+      "max": 79.0
+    },
+    {
+      "theme": "Purchase motives",
+      "count": 17,
+      "mean": 35.0,
+      "median": 31.0,
+      "std": 14.0,
+      "min": 3.0,
+      "max": 56.0
+    },
+    {
+      "theme": "Satisfaction",
+      "count": 23,
+      "mean": 29.54,
+      "median": 30.0,
+      "std": 18.55,
+      "min": 5.5,
+      "max": 60.0
+    }
+  ],
+  "buyer_intent": [
+    {
+      "year": 2023,
+      "value": 57.0
+    },
+    {
+      "year": 2023,
+      "value": 7.0
+    },
+    {
+      "year": 2024,
+      "value": 10.0
+    },
+    {
+      "year": 2024,
+      "value": 57.0
+    },
+    {
+      "year": 2025,
+      "value": 7.0
+    },
+    {
+      "year": 2025,
+      "value": 62.0
+    },
+    {
+      "year": 2026,
+      "value": 70.0
+    },
+    {
+      "year": 2026,
+      "value": 6.0
+    }
+  ],
+  "actual_purchase": [
+    {
+      "year": 2023,
+      "value": 71.0
+    },
+    {
+      "year": 2024,
+      "value": 77.0
+    },
+    {
+      "year": 2025,
+      "value": 79.0
+    }
+  ],
+  "avg_budget_ron": [
+    {
+      "year": 2024,
+      "value": 2179.0
+    },
+    {
+      "year": 2025,
+      "value": 2046.0
+    },
+    {
+      "year": 2026,
+      "value": 2100.0
+    }
+  ],
+  "avg_discount_expected": [
+    {
+      "year": 2024,
+      "value": 51.0
+    },
+    {
+      "year": 2025,
+      "value": 54.0
+    },
+    {
+      "year": 2026,
+      "value": 49.0
+    }
+  ],
+  "planning_weeks": [
+    {
+      "year": 2023,
+      "value": 3.7
+    },
+    {
+      "year": 2024,
+      "value": 3.9
+    },
+    {
+      "year": 2025,
+      "value": 3.7
+    },
+    {
+      "year": 2026,
+      "value": 4.1
+    }
+  ],
+  "mean_satisfaction": [
+    {
+      "year": 2023,
+      "value": 5.5
+    },
+    {
+      "year": 2024,
+      "value": 5.5
+    },
+    {
+      "year": 2025,
+      "value": 5.5
+    }
+  ],
+  "bf_day_multiplier": [
+    {
+      "year": 2023,
+      "value": 1.9
+    },
+    {
+      "year": 2024,
+      "value": 1.5
+    },
+    {
+      "year": 2025,
+      "value": 1.4
+    }
+  ],
+  "channels": [
+    {
+      "year": 2023,
+      "segment": "Have not thought about it yet",
+      "value": 2.0
+    },
+    {
+      "year": 2024,
+      "segment": "Have not thought about it yet",
+      "value": 2.0
+    },
+    {
+      "year": 2025,
+      "segment": "Have not thought about it yet",
+      "value": 1.0
+    },
+    {
+      "year": 2026,
+      "segment": "Have not thought about it yet",
+      "value": 3.0
+    },
+    {
+      "year": 2023,
+      "segment": "Hybrid (online and physical)",
+      "value": 26.0
+    },
+    {
+      "year": 2024,
+      "segment": "Hybrid (online and physical)",
+      "value": 29.0
+    },
+    {
+      "year": 2025,
+      "segment": "Hybrid (online and physical)",
+      "value": 39.0
+    },
+    {
+      "year": 2026,
+      "segment": "Hybrid (online and physical)",
+      "value": 29.0
+    },
+    {
+      "year": 2023,
+      "segment": "Online",
+      "value": 60.0
+    },
+    {
+      "year": 2024,
+      "segment": "Online",
+      "value": 55.0
+    },
+    {
+      "year": 2025,
+      "segment": "Online",
+      "value": 47.0
+    },
+    {
+      "year": 2026,
+      "segment": "Online",
+      "value": 60.0
+    },
+    {
+      "year": 2023,
+      "segment": "Physical only",
+      "value": 13.0
+    },
+    {
+      "year": 2024,
+      "segment": "Physical only",
+      "value": 14.0
+    },
+    {
+      "year": 2025,
+      "segment": "Physical only",
+      "value": 12.0
+    },
+    {
+      "year": 2026,
+      "segment": "Physical only",
+      "value": 8.0
+    }
+  ],
+  "top_categories_2026": [
+    {
+      "segment": "Home appliances & electronics",
+      "value": 51.0
+    },
+    {
+      "segment": "IT&C products",
+      "value": 37.0
+    },
+    {
+      "segment": "Fashion",
+      "value": 30.0
+    },
+    {
+      "segment": "Cosmetics, perfumes & personal care",
+      "value": 27.0
+    },
+    {
+      "segment": "Home & household products",
+      "value": 23.0
+    },
+    {
+      "segment": "Furniture & decorations",
+      "value": 17.0
+    },
+    {
+      "segment": "Coffee, tea & beverages",
+      "value": 16.0
+    },
+    {
+      "segment": "Toys & children's items",
+      "value": 14.0
+    },
+    {
+      "segment": "Video games & gaming",
+      "value": 13.0
+    },
+    {
+      "segment": "Books, stationery, music, films",
+      "value": 12.0
+    }
+  ],
+  "info_sources": [
+    {
+      "year": 2026,
+      "segment": "AI assistants (new in 2026)",
+      "value": 6.0
+    },
+    {
+      "year": 2023,
+      "segment": "Advertising (TV, radio, outdoor, flyers)",
+      "value": 41.0
+    },
+    {
+      "year": 2024,
+      "segment": "Advertising (TV, radio, outdoor, flyers)",
+      "value": 46.0
+    },
+    {
+      "year": 2025,
+      "segment": "Advertising (TV, radio, outdoor, flyers)",
+      "value": 47.0
+    },
+    {
+      "year": 2026,
+      "segment": "Advertising (TV, radio, outdoor, flyers)",
+      "value": 45.0
+    },
+    {
+      "year": 2023,
+      "segment": "Other online (search engines, price comparison)",
+      "value": 36.0
+    },
+    {
+      "year": 2024,
+      "segment": "Other online (search engines, price comparison)",
+      "value": 38.0
+    },
+    {
+      "year": 2025,
+      "segment": "Other online (search engines, price comparison)",
+      "value": 45.0
+    },
+    {
+      "year": 2026,
+      "segment": "Other online (search engines, price comparison)",
+      "value": 39.0
+    },
+    {
+      "year": 2023,
+      "segment": "Retailer (app, website, newsletters, push)",
+      "value": 76.0
+    },
+    {
+      "year": 2024,
+      "segment": "Retailer (app, website, newsletters, push)",
+      "value": 72.0
+    },
+    {
+      "year": 2025,
+      "segment": "Retailer (app, website, newsletters, push)",
+      "value": 72.0
+    },
+    {
+      "year": 2026,
+      "segment": "Retailer (app, website, newsletters, push)",
+      "value": 74.0
+    },
+    {
+      "year": 2023,
+      "segment": "Social media (incl. live streaming, influencers, podcasts)",
+      "value": 60.0
+    },
+    {
+      "year": 2024,
+      "segment": "Social media (incl. live streaming, influencers, podcasts)",
+      "value": 57.0
+    },
+    {
+      "year": 2025,
+      "segment": "Social media (incl. live streaming, influencers, podcasts)",
+      "value": 58.0
+    },
+    {
+      "year": 2026,
+      "segment": "Social media (incl. live streaming, influencers, podcasts)",
+      "value": 57.0
+    },
+    {
+      "year": 2023,
+      "segment": "Word of mouth",
+      "value": 16.0
+    },
+    {
+      "year": 2024,
+      "segment": "Word of mouth",
+      "value": 15.0
+    },
+    {
+      "year": 2025,
+      "segment": "Word of mouth",
+      "value": 23.0
+    },
+    {
+      "year": 2026,
+      "segment": "Word of mouth",
+      "value": 20.0
+    }
+  ],
+  "barriers": [
+    {
+      "year": 2023,
+      "segment": "Caution: current economic situation",
+      "value": 12.0
+    },
+    {
+      "year": 2024,
+      "segment": "Caution: current economic situation",
+      "value": 19.0
+    },
+    {
+      "year": 2025,
+      "segment": "Caution: current economic situation",
+      "value": 11.0
+    },
+    {
+      "year": 2026,
+      "segment": "Caution: current economic situation",
+      "value": 28.0
+    },
+    {
+      "year": 2023,
+      "segment": "Distrust: do not believe discounts are real",
+      "value": 44.0
+    },
+    {
+      "year": 2024,
+      "segment": "Distrust: do not believe discounts are real",
+      "value": 33.0
+    },
+    {
+      "year": 2025,
+      "segment": "Distrust: do not believe discounts are real",
+      "value": 30.0
+    },
+    {
+      "year": 2026,
+      "segment": "Distrust: do not believe discounts are real",
+      "value": 21.0
+    },
+    {
+      "year": 2026,
+      "segment": "Do not need anything right now",
+      "value": 10.0
+    },
+    {
+      "year": 2026,
+      "segment": "No time to search for offers",
+      "value": 4.0
+    },
+    {
+      "year": 2023,
+      "segment": "Tight budget: no money for such spending",
+      "value": 13.0
+    },
+    {
+      "year": 2024,
+      "segment": "Tight budget: no money for such spending",
+      "value": 21.0
+    },
+    {
+      "year": 2025,
+      "segment": "Tight budget: no money for such spending",
+      "value": 18.0
+    },
+    {
+      "year": 2026,
+      "segment": "Tight budget: no money for such spending",
+      "value": 24.0
+    }
+  ]
+}

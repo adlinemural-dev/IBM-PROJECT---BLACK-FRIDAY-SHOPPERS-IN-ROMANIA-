@@ -1,0 +1,11 @@
+import os
+c = open(r"c:\IBM\report_unified.html", encoding="utf-8").read()
+print("HTML size:", round(len(c)/1024, 1), "KB")
+print("AI fab button:", "ai-fab" in c)
+print("AI panel:", "ai-panel" in c)
+print("Groq API call:", "api.groq.com" in c)
+print("Responsive SVGs:", 'viewBox' in c and 'max-width' in c)
+readme = os.path.exists(r"c:\IBM\README.md")
+pptx   = os.path.exists(r"c:\IBM\BlackFriday_Romania_Presentation.pptx")
+print("README.md:", readme, round(os.path.getsize(r"c:\IBM\README.md")/1024, 1), "KB")
+print("PPT:", pptx, round(os.path.getsize(r"c:\IBM\BlackFriday_Romania_Presentation.pptx")/1024, 1), "KB")

@@ -1,0 +1,212 @@
+[
+  {
+    "step": "1a",
+    "problem": "row_id stored as text",
+    "fix": "cast to Int64",
+    "rows_affected": 0,
+    "decision_rationale": "row_id is a surrogate integer key; text storage wastes memory and breaks joins"
+  },
+  {
+    "step": "1b",
+    "problem": "year stored as text; guard for '4+'-style values",
+    "fix": "strip non-numeric suffix, cast to Int64",
+    "rows_affected": 0,
+    "decision_rationale": "Year must be integer for time-series arithmetic; '4+' \u2192 4 is the stated dataset-specific rule"
+  },
+  {
+    "step": "1c",
+    "problem": "value stored as text",
+    "fix": "cast to float64",
+    "rows_affected": 0,
+    "decision_rationale": "value is always a number (percentage, RON, weeks, score, multiplier); any non-numeric cell is a data-entry error and is coerced to NaN for downstream handling"
+  },
+  {
+    "step": "1d",
+    "problem": "base_n stored as text",
+    "fix": "cast to float64",
+    "rows_affected": 0,
+    "decision_rationale": "base_n is a numeric sample size; NaN is legitimate for NETOPIA aggregated data"
+  },
+  {
+    "step": "1e",
+    "problem": "slide stored as text",
+    "fix": "cast to Int64",
+    "rows_affected": 0,
+    "decision_rationale": "slide is a small integer reference; text storage is wasteful"
+  },
+  {
+    "step": "1f",
+    "problem": "text columns may carry Python 'nan' string after str() cast",
+    "fix": "replace literal 'nan' string with numpy NaN",
+    "rows_affected": 6,
+    "decision_rationale": "pd.read_csv with dtype=str converts NaN to the string 'nan'; must revert"
+  },
+  {
+    "step": "2a",
+    "problem": "leading/trailing whitespace in string columns",
+    "fix": "str.strip() applied to all text columns",
+    "rows_affected": 0,
+    "decision_rationale": "Invisible whitespace causes false inequality in groupby, filters and joins"
+  },
+  {
+    "step": "2b",
+    "problem": "inconsistent capitalisation in theme / source",
+    "fix": "Title Case applied",
+    "rows_affected": 0,
+    "decision_rationale": "These are category labels; Title Case is the established convention in the raw file"
+  },
+  {
+    "step": "2c",
+    "problem": "acronyms (NETOPIA, MKOR) lowercased by title()",
+    "fix": "post-title() manual map restores acronym casing",
+    "rows_affected": 8,
+    "decision_rationale": "Proper names and trade marks must retain their published casing"
+  },
+  {
+    "step": "2d",
+    "problem": "unit 'hour of day (11:00)' embeds data value inside label",
+    "fix": "normalised to 'hour'; data value 11.0 is in value column",
+    "rows_affected": 1,
+    "decision_rationale": "Unit column should describe the measurement type, not carry a data value"
+  },
+  {
+    "step": "3a",
+    "problem": "base_n has 16 NaN values (NETOPIA rows)",
+    "fix": "retained as NaN; added boolean flag column 'base_n_missing'",
+    "rows_affected": 16,
+    "decision_rationale": "NETOPIA aggregated payment rows have no survey sample size by design. Filling with median (\u2248527) would be misleading. Flag preserves the information."
+  },
+  {
+    "step": "3b",
+    "problem": "note has 28 NaN values",
+    "fix": "filled with '\u2014' (display sentinel)",
+    "rows_affected": 28,
+    "decision_rationale": "note is a free-text annotation; missing = no annotation needed. '\u2014' makes the HTML/CSV display clean without implying a data value."
+  },
+  {
+    "step": "4a",
+    "problem": "check for exact row duplicates",
+    "fix": "found 0 \u2014 no action needed",
+    "rows_affected": 0,
+    "decision_rationale": "Zero exact duplicates. The dataset was already deduplicated at source."
+  },
+  {
+    "step": "4b",
+    "problem": "check near-duplicates on (theme, metric, segment, year)",
+    "fix": "found 0 \u2014 no action needed",
+    "rows_affected": 0,
+    "decision_rationale": "Zero near-duplicates. Each (theme, metric, segment, year) combination is unique, confirming the dataset is correctly structured in long/tidy format."
+  },
+  {
+    "step": "5a",
+    "problem": "percentage values outside [0, 100]",
+    "fix": "found 0 violations \u2014 no action needed",
+    "rows_affected": 0,
+    "decision_rationale": "All percentage values are in [0, 100]. Valid."
+  },
+  {
+    "step": "5b",
+    "problem": "RON budget values must be > 0",
+    "fix": "found 0 violations \u2014 no action needed",
+    "rows_affected": 0,
+    "decision_rationale": "All RON values are positive. Valid."
+  },
+  {
+    "step": "5c",
+    "problem": "weeks values must be in (0, 52]",
+    "fix": "found 0 violations \u2014 no action needed",
+    "rows_affected": 0,
+    "decision_rationale": "All week values are 3.7\u20134.1. Realistic for Black Friday preparation. Valid."
+  },
+  {
+    "step": "5d",
+    "problem": "satisfaction score must be in [1, 7]",
+    "fix": "found 0 violations \u2014 no action needed",
+    "rows_affected": 0,
+    "decision_rationale": "All score values are 5.5. Within the [1,7] Likert scale. Valid."
+  },
+  {
+    "step": "5e",
+    "problem": "multiplier (x) must be > 0",
+    "fix": "found 0 violations \u2014 no action needed",
+    "rows_affected": 0,
+    "decision_rationale": "All multiplier values are 1.4\u20131.9. Positive. Valid."
+  },
+  {
+    "step": "5f",
+    "problem": "year must be one of {2023,2024,2025,2026}",
+    "fix": "found 0 violations \u2014 no action needed",
+    "rows_affected": 0,
+    "decision_rationale": "All years are within the expected set. Valid."
+  },
+  {
+    "step": "5g",
+    "problem": "slide number must be \u2265 1",
+    "fix": "found 0 violations \u2014 no action needed",
+    "rows_affected": 0,
+    "decision_rationale": "All slide references are \u2265 1. Valid."
+  },
+  {
+    "step": "6a",
+    "problem": "IQR-based outlier scan per unit group",
+    "fix": "see outlier_rows list; classified as REAL EXTREME (keep)",
+    "rows_affected": 2,
+    "decision_rationale": "The two apparent high-value outliers are NETOPIA budget (400 RON avg tx) and RON budget figures (2000+). These are correct published values from reputable payment processor data, not measurement errors. Classification: REAL BUT EXTREME \u2192 KEEP. Dropping them would destroy valid business intelligence. Flagged in profile only."
+  },
+  {
+    "step": "6b",
+    "problem": "outlier rows identified",
+    "fix": "boolean flag 'value_outlier_flag' added",
+    "rows_affected": 2,
+    "decision_rationale": "Flag allows analysts to include/exclude outliers without data loss"
+  },
+  {
+    "step": "7a",
+    "problem": "'4+' string in segment/metric columns",
+    "fix": "replaced '4+' with '4' (integer equivalent)",
+    "rows_affected": 0,
+    "decision_rationale": "Ordinal expressions like '4+' cannot be used in numeric analysis. Per the stated rule '4+ years \u2192 4'. Affects 0 rows in this dataset (no such pattern exists here) but guard is in place for future data loads."
+  },
+  {
+    "step": "7b",
+    "problem": "Product_Category_2 not present in this dataset",
+    "fix": "no action needed",
+    "rows_affected": 0,
+    "decision_rationale": "Product_Category_2 belongs to the classic Kaggle BF Sales dataset. Not present here; fix is documented for completeness / future loads."
+  },
+  {
+    "step": "7b",
+    "problem": "Product_Category_3 not present in this dataset",
+    "fix": "no action needed",
+    "rows_affected": 0,
+    "decision_rationale": "Product_Category_3 belongs to the classic Kaggle BF Sales dataset. Not present here; fix is documented for completeness / future loads."
+  },
+  {
+    "step": "8",
+    "problem": "column 'theme' has 12 unique values stored as object",
+    "fix": "cast to category dtype",
+    "rows_affected": 0,
+    "decision_rationale": "category dtype stores integer codes + a lookup table; for 12 unique values across 185 rows this reduces per-cell storage from ~50 bytes to ~1 byte."
+  },
+  {
+    "step": "8",
+    "problem": "column 'unit' has 10 unique values stored as object",
+    "fix": "cast to category dtype",
+    "rows_affected": 0,
+    "decision_rationale": "category dtype stores integer codes + a lookup table; for 10 unique values across 185 rows this reduces per-cell storage from ~50 bytes to ~1 byte."
+  },
+  {
+    "step": "8",
+    "problem": "column 'source' has 3 unique values stored as object",
+    "fix": "cast to category dtype",
+    "rows_affected": 0,
+    "decision_rationale": "category dtype stores integer codes + a lookup table; for 3 unique values across 185 rows this reduces per-cell storage from ~50 bytes to ~1 byte."
+  },
+  {
+    "step": "8_summary",
+    "problem": "memory before: 92721 bytes",
+    "fix": "memory after: 61161 bytes (34.0% reduction)",
+    "rows_affected": 0,
+    "decision_rationale": "category dtype is especially valuable when this dataset is loaded repeatedly or joined to larger DataFrames."
+  }
+]

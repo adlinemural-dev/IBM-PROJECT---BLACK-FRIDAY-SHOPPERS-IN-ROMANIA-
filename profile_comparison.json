@@ -1,0 +1,398 @@
+{
+  "before": {
+    "label": "BEFORE cleaning",
+    "shape": [
+      185,
+      11
+    ],
+    "columns": {
+      "row_id": {
+        "dtype": "int64",
+        "nulls": 0,
+        "pct_null": 0.0,
+        "n_unique": 185,
+        "min": 1.0,
+        "max": 185.0,
+        "mean": 93.0,
+        "median": 93.0,
+        "std": 53.549
+      },
+      "theme": {
+        "dtype": "str",
+        "nulls": 0,
+        "pct_null": 0.0,
+        "n_unique": 12,
+        "top5": {
+          "Satisfaction": 23,
+          "Information sources": 21,
+          "Channels": 20,
+          "Budget": 19,
+          "Payments (NETOPIA)": 18
+        }
+      },
+      "metric": {
+        "dtype": "str",
+        "nulls": 0,
+        "pct_null": 0.0,
+        "n_unique": 34,
+        "top5": {
+          "Where people learn about BF offers": 21,
+          "Planned shopping channel for BF": 16,
+          "What buyers considered when setting the BF budget": 16,
+          "Main reason for not buying at Black Friday": 15,
+          "Share of respondents by BF purchase intention (November)": 12
+        }
+      },
+      "segment": {
+        "dtype": "str",
+        "nulls": 0,
+        "pct_null": 0.0,
+        "n_unique": 83,
+        "top5": {
+          "Undecided": 9,
+          "Wishlist (long-watched products at better prices)": 5,
+          "Deal hunters (buy on discount in general)": 5,
+          "Christmas gifts bought early": 5,
+          "Buyers (intend to buy)": 4
+        }
+      },
+      "year": {
+        "dtype": "int64",
+        "nulls": 0,
+        "pct_null": 0.0,
+        "n_unique": 4,
+        "min": 2023.0,
+        "max": 2026.0,
+        "mean": 2024.8432,
+        "median": 2025.0,
+        "std": 1.1143
+      },
+      "value": {
+        "dtype": "float64",
+        "nulls": 0,
+        "pct_null": 0.0,
+        "n_unique": 83,
+        "min": 1.0,
+        "max": 2179.0,
+        "mean": 69.4124,
+        "median": 30.0,
+        "std": 265.0868
+      },
+      "unit": {
+        "dtype": "str",
+        "nulls": 0,
+        "pct_null": 0.0,
+        "n_unique": 10,
+        "top5": {
+          "%": 159,
+          "weeks": 4,
+          "RON": 4,
+          "% change": 4,
+          "% of price": 3
+        }
+      },
+      "base_n": {
+        "dtype": "float64",
+        "nulls": 16,
+        "pct_null": 8.65,
+        "n_unique": 36,
+        "min": 55.0,
+        "max": 1000.0,
+        "mean": 589.355,
+        "median": 624.0,
+        "std": 295.1177
+      },
+      "source": {
+        "dtype": "str",
+        "nulls": 0,
+        "pct_null": 0.0,
+        "n_unique": 3,
+        "top5": {
+          "MKOR survey": 144,
+          "MKOR x NETOPIA study": 25,
+          "NETOPIA Payments (via MKOR)": 16
+        }
+      },
+      "slide": {
+        "dtype": "int64",
+        "nulls": 0,
+        "pct_null": 0.0,
+        "n_unique": 24,
+        "min": 4.0,
+        "max": 37.0,
+        "mean": 20.1027,
+        "median": 21.0,
+        "std": 9.0659
+      },
+      "note": {
+        "dtype": "str",
+        "nulls": 28,
+        "pct_null": 15.14,
+        "n_unique": 33,
+        "top5": {
+          "Multiple response": 34,
+          "Groups defined in MKOR Annex 3; 2026 added options: AI assistants, retailer push notifications, live-streaming": 20,
+          "Remainder to 100% = don't know / no answer": 12,
+          "2026: % computed on 615 of 703 buyers with at least one option common to 2023-2025": 12,
+          "Small base; 2026 added option 'I prefer to buy when I need it' (10%), so shares are not fully comparable": 12
+        }
+      }
+    }
+  },
+  "after": {
+    "label": "AFTER cleaning",
+    "shape": [
+      185,
+      13
+    ],
+    "columns": {
+      "row_id": {
+        "dtype": "Int64",
+        "nulls": 0,
+        "pct_null": 0.0,
+        "n_unique": 185,
+        "min": 1.0,
+        "max": 185.0,
+        "mean": 93.0,
+        "median": 93.0,
+        "std": 53.549
+      },
+      "theme": {
+        "dtype": "category",
+        "nulls": 0,
+        "pct_null": 0.0,
+        "n_unique": 12,
+        "top5": {
+          "Satisfaction": 23,
+          "Information Sources": 21,
+          "Channels": 20,
+          "Budget": 19,
+          "Payments (NETOPIA)": 18
+        }
+      },
+      "metric": {
+        "dtype": "str",
+        "nulls": 0,
+        "pct_null": 0.0,
+        "n_unique": 34,
+        "top5": {
+          "Where people learn about BF offers": 21,
+          "Planned shopping channel for BF": 16,
+          "What buyers considered when setting the BF budget": 16,
+          "Main reason for not buying at Black Friday": 15,
+          "Share of respondents by BF purchase intention (November)": 12
+        }
+      },
+      "segment": {
+        "dtype": "str",
+        "nulls": 0,
+        "pct_null": 0.0,
+        "n_unique": 83,
+        "top5": {
+          "Undecided": 9,
+          "Wishlist (long-watched products at better prices)": 5,
+          "Deal hunters (buy on discount in general)": 5,
+          "Christmas gifts bought early": 5,
+          "Buyers (intend to buy)": 4
+        }
+      },
+      "year": {
+        "dtype": "Int64",
+        "nulls": 0,
+        "pct_null": 0.0,
+        "n_unique": 4,
+        "min": 2023.0,
+        "max": 2026.0,
+        "mean": 2024.8432,
+        "median": 2025.0,
+        "std": 1.1143
+      },
+      "value": {
+        "dtype": "float64",
+        "nulls": 0,
+        "pct_null": 0.0,
+        "n_unique": 83,
+        "min": 1.0,
+        "max": 2179.0,
+        "mean": 69.4124,
+        "median": 30.0,
+        "std": 265.0868
+      },
+      "unit": {
+        "dtype": "category",
+        "nulls": 0,
+        "pct_null": 0.0,
+        "n_unique": 10,
+        "top5": {
+          "%": 159,
+          "% change": 4,
+          "RON": 4,
+          "weeks": 4,
+          "% of price": 3
+        }
+      },
+      "base_n": {
+        "dtype": "float64",
+        "nulls": 16,
+        "pct_null": 8.65,
+        "n_unique": 36,
+        "min": 55.0,
+        "max": 1000.0,
+        "mean": 589.355,
+        "median": 624.0,
+        "std": 295.1177
+      },
+      "source": {
+        "dtype": "category",
+        "nulls": 0,
+        "pct_null": 0.0,
+        "n_unique": 3,
+        "top5": {
+          "MKOR Survey": 144,
+          "MKOR \u00d7 NETOPIA Study": 25,
+          "NETOPIA Payments (via MKOR)": 16
+        }
+      },
+      "slide": {
+        "dtype": "Int64",
+        "nulls": 0,
+        "pct_null": 0.0,
+        "n_unique": 24,
+        "min": 4.0,
+        "max": 37.0,
+        "mean": 20.1027,
+        "median": 21.0,
+        "std": 9.0659
+      },
+      "note": {
+        "dtype": "str",
+        "nulls": 0,
+        "pct_null": 0.0,
+        "n_unique": 34,
+        "top5": {
+          "Multiple response": 34,
+          "\u2014": 28,
+          "Groups defined in MKOR Annex 3; 2026 added options: AI assistants, retailer push notifications, live-streaming": 20,
+          "Remainder to 100% = don't know / no answer": 12,
+          "2026: % computed on 615 of 703 buyers with at least one option common to 2023-2025": 12
+        }
+      },
+      "base_n_missing": {
+        "dtype": "bool",
+        "nulls": 0,
+        "pct_null": 0.0,
+        "n_unique": 2,
+        "min": 0.0,
+        "max": 1.0,
+        "mean": 0.0865,
+        "median": 0.0,
+        "std": 0.2818
+      },
+      "value_outlier_flag": {
+        "dtype": "boolean",
+        "nulls": 0,
+        "pct_null": 0.0,
+        "n_unique": 2,
+        "min": 0.0,
+        "max": 1.0,
+        "mean": 0.0108,
+        "median": 0.0,
+        "std": 0.1037
+      }
+    }
+  },
+  "delta": {
+    "row_id": {
+      "dtype_changed": true,
+      "dtype_before": "int64",
+      "dtype_after": "Int64",
+      "nulls_before": 0,
+      "nulls_after": 0,
+      "null_delta": 0
+    },
+    "theme": {
+      "dtype_changed": true,
+      "dtype_before": "str",
+      "dtype_after": "category",
+      "nulls_before": 0,
+      "nulls_after": 0,
+      "null_delta": 0
+    },
+    "metric": {
+      "dtype_changed": false,
+      "dtype_before": "str",
+      "dtype_after": "str",
+      "nulls_before": 0,
+      "nulls_after": 0,
+      "null_delta": 0
+    },
+    "segment": {
+      "dtype_changed": false,
+      "dtype_before": "str",
+      "dtype_after": "str",
+      "nulls_before": 0,
+      "nulls_after": 0,
+      "null_delta": 0
+    },
+    "year": {
+      "dtype_changed": true,
+      "dtype_before": "int64",
+      "dtype_after": "Int64",
+      "nulls_before": 0,
+      "nulls_after": 0,
+      "null_delta": 0
+    },
+    "value": {
+      "dtype_changed": false,
+      "dtype_before": "float64",
+      "dtype_after": "float64",
+      "nulls_before": 0,
+      "nulls_after": 0,
+      "null_delta": 0
+    },
+    "unit": {
+      "dtype_changed": true,
+      "dtype_before": "str",
+      "dtype_after": "category",
+      "nulls_before": 0,
+      "nulls_after": 0,
+      "null_delta": 0
+    },
+    "base_n": {
+      "dtype_changed": false,
+      "dtype_before": "float64",
+      "dtype_after": "float64",
+      "nulls_before": 16,
+      "nulls_after": 16,
+      "null_delta": 0
+    },
+    "source": {
+      "dtype_changed": true,
+      "dtype_before": "str",
+      "dtype_after": "category",
+      "nulls_before": 0,
+      "nulls_after": 0,
+      "null_delta": 0
+    },
+    "slide": {
+      "dtype_changed": true,
+      "dtype_before": "int64",
+      "dtype_after": "Int64",
+      "nulls_before": 0,
+      "nulls_after": 0,
+      "null_delta": 0
+    },
+    "note": {
+      "dtype_changed": false,
+      "dtype_before": "str",
+      "dtype_after": "str",
+      "nulls_before": 28,
+      "nulls_after": 0,
+      "null_delta": -28
+    }
+  },
+  "new_columns_added": [
+    "value_outlier_flag",
+    "base_n_missing"
+  ]
+}

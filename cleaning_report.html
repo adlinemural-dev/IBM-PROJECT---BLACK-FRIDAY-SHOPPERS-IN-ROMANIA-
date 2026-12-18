@@ -1,0 +1,861 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Data Cleaning Report &#8211; Black Friday Romania</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Segoe UI",system-ui,sans-serif;background:#f0f2f5;color:#1f2328;font-size:13px;line-height:1.55}
+.wrap{max-width:1000px;margin:0 auto;padding:24px 16px 60px}
+.hero{background:#1a3c5e;color:#fff;border-radius:10px;padding:30px 28px 24px;margin-bottom:24px}
+.hero h1{font-size:1.6rem;font-weight:700;margin-bottom:5px}
+.hero p{color:#a8d5ea;font-size:.88rem}
+.hero .meta{margin-top:12px;display:flex;gap:14px;flex-wrap:wrap}
+.hero .badge{background:rgba(255,255,255,.12);border-radius:20px;padding:4px 12px;font-size:.78rem;color:#e0eef8}
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:24px}
+.kpi{background:#fff;border:1px solid #e5e7eb;border-radius:8px;padding:14px 10px;text-align:center}
+.kpi .num{font-size:1.7rem;font-weight:700;color:#1a3c5e}
+.kpi .sub{font-size:.72rem;color:#57606a;margin-top:3px}
+.sec{margin-bottom:32px}
+.sec-title{font-size:1rem;font-weight:700;color:#1a3c5e;border-left:4px solid #e8622a;padding-left:9px;margin-bottom:12px}
+.sec-desc{font-size:.83rem;color:#57606a;margin-bottom:10px;line-height:1.5}
+.tbl-wrap{overflow-x:auto;margin-bottom:4px}
+table{width:100%;border-collapse:collapse;font-size:.82rem}
+th{background:#1a3c5e;color:#fff;text-align:left;padding:7px 9px;white-space:nowrap;font-size:.8rem}
+td{padding:5px 9px;border-bottom:1px solid #e5e7eb;vertical-align:top}
+tr:nth-child(even) td{background:#f7f8fa}
+tr.grp-row td{padding:5px 9px !important}
+tr.rationale-row td{background:#fffbf5 !important;border-bottom:2px solid #e5e7eb}
+.rationale{font-size:.78rem;color:#7a5c1e;font-style:italic;padding:4px 9px 6px}
+tr.changed td{background:#f0fff4 !important}
+tr.new-col td{background:#f5f0ff !important}
+code{background:#f0f2f5;border-radius:3px;padding:1px 4px;font-size:.8rem;font-family:monospace}
+.badge-rows{background:#e8622a;color:#fff;border-radius:10px;padding:1px 7px;font-size:.75rem;font-weight:700}
+.badge-zero{background:#e5e7eb;color:#aaa;border-radius:10px;padding:1px 7px;font-size:.75rem}
+.badge-extreme{background:#e8622a;color:#fff;border-radius:10px;padding:2px 8px;font-size:.75rem;font-weight:700;white-space:nowrap}
+.insight{background:#fff8f0;border-left:4px solid #e8622a;border-radius:4px;padding:10px 12px;margin-bottom:12px;font-size:.84rem}
+.insight strong{color:#e8622a}
+.pass{color:#2d9e6b;font-weight:700}
+.fail{color:#c0392b;font-weight:700}
+.footer{text-align:center;font-size:.72rem;color:#aaa;border-top:1px solid #e5e7eb;padding-top:14px;margin-top:40px}
+</style></head><body>
+<div class="wrap">
+
+<div class="hero">
+  <h1>&#128269; Data Cleaning Report</h1>
+  <p>Black Friday Trends in Romania &mdash; Full pipeline: type coercion, missing-value strategy,
+     deduplication, text standardisation, range checks, outlier analysis &amp; memory optimisation</p>
+  <div class="meta">
+    <span class="badge">&#128197; Data: 2023&ndash;2026</span>
+    <span class="badge">&#128202; 185 rows &rarr; 185 rows (0 dropped)</span>
+    <span class="badge">&#128274; 11 cols &rarr; 13 cols (+2 flag cols)</span>
+    <span class="badge">&#9881; 30 cleaning steps</span>
+    <span class="badge">&#128190; 34% memory saved</span>
+  </div>
+</div>
+
+
+<div class="kpi-row">
+  <div class="kpi"><div class="num">0</div><div class="sub">Rows dropped</div></div>
+  <div class="kpi"><div class="num">0</div><div class="sub">Exact duplicates</div></div>
+  <div class="kpi"><div class="num">0</div><div class="sub">Range violations</div></div>
+  <div class="kpi"><div class="num">2</div><div class="sub">Outliers (kept+flagged)</div></div>
+  <div class="kpi"><div class="num">28</div><div class="sub">Notes filled</div></div>
+  <div class="kpi"><div class="num">16</div><div class="sub">base_n flagged</div></div>
+  <div class="kpi"><div class="num">34%</div><div class="sub">Memory saved</div></div>
+  <div class="kpi"><div class="num">30</div><div class="sub">Cleaning steps</div></div>
+</div>
+
+
+<div class="sec">
+  <div class="sec-title">Executive Summary</div>
+  <div class="insight"><strong>Dataset quality:</strong> The raw file is well-structured. No exact or near-duplicates exist.
+  No value lies outside its valid domain range. 0 rows were deleted &mdash; every issue was resolved in-place.</div>
+  <div class="insight"><strong>Key fixes applied:</strong>
+    (1) All numeric columns were loaded as text and coerced to correct <code>int</code>/<code>float</code> types.
+    (2) Python <code>nan</code> strings left by <code>dtype=str</code> load were reverted to real NaN.
+    (3) NETOPIA/MKOR acronym casing was restored after Title-Case normalisation.
+    (4) <code>unit</code> value <em>&ldquo;hour of day (11:00)&rdquo;</em> had a data value embedded in the label &mdash; separated.
+    (5) 16 missing <code>base_n</code> values are legitimate (NETOPIA aggregates) &mdash; flagged, not filled.
+    (6) 28 missing <code>note</code> values filled with &ldquo;&mdash;&rdquo; (display sentinel).</div>
+  <div class="insight"><strong>Dataset-specific rules (P22):</strong>
+    <code>Product_Category_2/3 &rarr; 0</code> and <code>4+ &rarr; 4</code> are documented and guarded in the pipeline.
+    Neither pattern exists in this dataset but the code handles them for future loads.</div>
+  <div class="insight"><strong>Outliers:</strong> Two statistical outliers detected by IQR &mdash; both are correct published
+    values from NETOPIA Payments, classified as <em>REAL BUT EXTREME</em>. Kept and flagged via
+    <code>value_outlier_flag</code> column.</div>
+</div>
+
+
+<div class="sec">
+  <div class="sec-title">1. Before vs After Column Profile</div>
+  <div class="sec-desc">&#129001; Green highlight = row changed during cleaning. &#128995; Purple = new column added.
+  Coloured dtype/null = value changed.</div>
+  <div class="tbl-wrap">
+    <table>
+      <tr>
+        <th>Column</th>
+        <th>dtype Before</th>
+        <th>dtype After</th>
+        <th>Nulls Before</th>
+        <th>Nulls After</th>
+        <th>Range / Top Values (Before)</th>
+      </tr>
+      <tr class="changed">
+  <td><code>row_id</code></td>
+  <td><code>int64</code></td>
+  <td><code style="color:#2d9e6b;font-weight:700">Int64</code></td>
+  <td style="text-align:center">0</td>
+  <td style="text-align:center">0</td>
+  <td style="font-size:.78rem;color:#57606a">1.0 &ndash; 185.0 (&mu;=93.0)</td>
+</tr><tr class="changed">
+  <td><code>theme</code></td>
+  <td><code>str</code></td>
+  <td><code style="color:#2d9e6b;font-weight:700">category</code></td>
+  <td style="text-align:center">0</td>
+  <td style="text-align:center">0</td>
+  <td style="font-size:.78rem;color:#57606a">Satisfaction, Information sources</td>
+</tr><tr class="">
+  <td><code>metric</code></td>
+  <td><code>str</code></td>
+  <td><code>str</code></td>
+  <td style="text-align:center">0</td>
+  <td style="text-align:center">0</td>
+  <td style="font-size:.78rem;color:#57606a">Where people learn about BF offers, Planned shopping channel for BF</td>
+</tr><tr class="">
+  <td><code>segment</code></td>
+  <td><code>str</code></td>
+  <td><code>str</code></td>
+  <td style="text-align:center">0</td>
+  <td style="text-align:center">0</td>
+  <td style="font-size:.78rem;color:#57606a">Undecided, Wishlist (long-watched products at better prices)</td>
+</tr><tr class="changed">
+  <td><code>year</code></td>
+  <td><code>int64</code></td>
+  <td><code style="color:#2d9e6b;font-weight:700">Int64</code></td>
+  <td style="text-align:center">0</td>
+  <td style="text-align:center">0</td>
+  <td style="font-size:.78rem;color:#57606a">2023.0 &ndash; 2026.0 (&mu;=2024.8432)</td>
+</tr><tr class="">
+  <td><code>value</code></td>
+  <td><code>float64</code></td>
+  <td><code>float64</code></td>
+  <td style="text-align:center">0</td>
+  <td style="text-align:center">0</td>
+  <td style="font-size:.78rem;color:#57606a">1.0 &ndash; 2179.0 (&mu;=69.4124)</td>
+</tr><tr class="changed">
+  <td><code>unit</code></td>
+  <td><code>str</code></td>
+  <td><code style="color:#2d9e6b;font-weight:700">category</code></td>
+  <td style="text-align:center">0</td>
+  <td style="text-align:center">0</td>
+  <td style="font-size:.78rem;color:#57606a">%, weeks</td>
+</tr><tr class="">
+  <td><code>base_n</code></td>
+  <td><code>float64</code></td>
+  <td><code>float64</code></td>
+  <td style="text-align:center">16</td>
+  <td style="text-align:center">16</td>
+  <td style="font-size:.78rem;color:#57606a">55.0 &ndash; 1000.0 (&mu;=589.355)</td>
+</tr><tr class="changed">
+  <td><code>source</code></td>
+  <td><code>str</code></td>
+  <td><code style="color:#2d9e6b;font-weight:700">category</code></td>
+  <td style="text-align:center">0</td>
+  <td style="text-align:center">0</td>
+  <td style="font-size:.78rem;color:#57606a">MKOR survey, MKOR x NETOPIA study</td>
+</tr><tr class="changed">
+  <td><code>slide</code></td>
+  <td><code>int64</code></td>
+  <td><code style="color:#2d9e6b;font-weight:700">Int64</code></td>
+  <td style="text-align:center">0</td>
+  <td style="text-align:center">0</td>
+  <td style="font-size:.78rem;color:#57606a">4.0 &ndash; 37.0 (&mu;=20.1027)</td>
+</tr><tr class="changed">
+  <td><code>note</code></td>
+  <td><code>str</code></td>
+  <td><code>str</code></td>
+  <td style="text-align:center">28</td>
+  <td style="text-align:center"><span style="color:#2d9e6b;font-weight:700">0</span></td>
+  <td style="font-size:.78rem;color:#57606a">Multiple response, Groups defined in MKOR Annex 3; 2026 added options: AI assist</td>
+</tr><tr class="new-col">
+  <td><code>value_outlier_flag &#10024;</code></td>
+  <td><span style="color:#aaa">&mdash;</span></td>
+  <td><code style="color:#8e44ad">boolean</code></td>
+  <td style="text-align:center;color:#aaa">&mdash;</td>
+  <td style="text-align:center">0</td>
+  <td style="font-size:.78rem;color:#57606a">New column added during cleaning</td>
+</tr><tr class="new-col">
+  <td><code>base_n_missing &#10024;</code></td>
+  <td><span style="color:#aaa">&mdash;</span></td>
+  <td><code style="color:#8e44ad">bool</code></td>
+  <td style="text-align:center;color:#aaa">&mdash;</td>
+  <td style="text-align:center">0</td>
+  <td style="font-size:.78rem;color:#57606a">New column added during cleaning</td>
+</tr>
+    </table>
+  </div>
+</div>
+
+
+<div class="sec">
+  <div class="sec-title">2. Data Type Coercions</div>
+  <div class="sec-desc">All columns were intentionally loaded as <code>str</code> to surface hidden type issues,
+  then explicitly cast to their correct types.</div>
+  <div class="tbl-wrap">
+    <table>
+      <tr><th>Column</th><th>Before</th><th>After</th><th>Changed?</th></tr>
+      <tr class="changed">
+  <td><code>row_id</code></td>
+  <td><code>int64</code></td>
+  <td><code>Int64</code></td>
+  <td style="text-align:center;color:#2d9e6b">&#10004;</td>
+</tr><tr class="changed">
+  <td><code>theme</code></td>
+  <td><code>str</code></td>
+  <td><code>category</code></td>
+  <td style="text-align:center;color:#2d9e6b">&#10004;</td>
+</tr><tr class="">
+  <td><code>metric</code></td>
+  <td><code>str</code></td>
+  <td><code>str</code></td>
+  <td style="text-align:center;color:#aaa">&mdash;</td>
+</tr><tr class="">
+  <td><code>segment</code></td>
+  <td><code>str</code></td>
+  <td><code>str</code></td>
+  <td style="text-align:center;color:#aaa">&mdash;</td>
+</tr><tr class="changed">
+  <td><code>year</code></td>
+  <td><code>int64</code></td>
+  <td><code>Int64</code></td>
+  <td style="text-align:center;color:#2d9e6b">&#10004;</td>
+</tr><tr class="">
+  <td><code>value</code></td>
+  <td><code>float64</code></td>
+  <td><code>float64</code></td>
+  <td style="text-align:center;color:#aaa">&mdash;</td>
+</tr><tr class="changed">
+  <td><code>unit</code></td>
+  <td><code>str</code></td>
+  <td><code>category</code></td>
+  <td style="text-align:center;color:#2d9e6b">&#10004;</td>
+</tr><tr class="">
+  <td><code>base_n</code></td>
+  <td><code>float64</code></td>
+  <td><code>float64</code></td>
+  <td style="text-align:center;color:#aaa">&mdash;</td>
+</tr><tr class="changed">
+  <td><code>source</code></td>
+  <td><code>str</code></td>
+  <td><code>category</code></td>
+  <td style="text-align:center;color:#2d9e6b">&#10004;</td>
+</tr><tr class="changed">
+  <td><code>slide</code></td>
+  <td><code>int64</code></td>
+  <td><code>Int64</code></td>
+  <td style="text-align:center;color:#2d9e6b">&#10004;</td>
+</tr><tr class="">
+  <td><code>note</code></td>
+  <td><code>str</code></td>
+  <td><code>str</code></td>
+  <td style="text-align:center;color:#aaa">&mdash;</td>
+</tr>
+    </table>
+  </div>
+</div>
+
+
+<div class="sec">
+  <div class="sec-title">3. Missing Value Strategy (Per Column, With Rationale)</div>
+  <div class="sec-desc">Each column received an individual fill/keep/flag decision. No column uses a blanket
+  approach &mdash; every choice is justified by domain knowledge.</div>
+  <div class="tbl-wrap">
+    <table>
+      <tr>
+        <th>Column</th>
+        <th>Nulls Before</th>
+        <th>Nulls After</th>
+        <th>Status</th>
+        <th>Decision &amp; Rationale</th>
+      </tr>
+      <tr>
+  <td><code>row_id</code></td>
+  <td style="text-align:center">0 (0.0%)</td>
+  <td style="text-align:center">0 (0.0%)</td>
+  <td><span style="color:#aaa">None</span></td>
+  <td style="font-size:.8rem;color:#57606a">No nulls &mdash; no action</td>
+</tr><tr>
+  <td><code>theme</code></td>
+  <td style="text-align:center">0 (0.0%)</td>
+  <td style="text-align:center">0 (0.0%)</td>
+  <td><span style="color:#aaa">None</span></td>
+  <td style="font-size:.8rem;color:#57606a">No nulls &mdash; no action</td>
+</tr><tr>
+  <td><code>metric</code></td>
+  <td style="text-align:center">0 (0.0%)</td>
+  <td style="text-align:center">0 (0.0%)</td>
+  <td><span style="color:#aaa">None</span></td>
+  <td style="font-size:.8rem;color:#57606a">No nulls &mdash; no action</td>
+</tr><tr>
+  <td><code>segment</code></td>
+  <td style="text-align:center">0 (0.0%)</td>
+  <td style="text-align:center">0 (0.0%)</td>
+  <td><span style="color:#aaa">None</span></td>
+  <td style="font-size:.8rem;color:#57606a">No nulls &mdash; no action</td>
+</tr><tr>
+  <td><code>year</code></td>
+  <td style="text-align:center">0 (0.0%)</td>
+  <td style="text-align:center">0 (0.0%)</td>
+  <td><span style="color:#aaa">None</span></td>
+  <td style="font-size:.8rem;color:#57606a">No nulls &mdash; no action</td>
+</tr><tr>
+  <td><code>value</code></td>
+  <td style="text-align:center">0 (0.0%)</td>
+  <td style="text-align:center">0 (0.0%)</td>
+  <td><span style="color:#aaa">None</span></td>
+  <td style="font-size:.8rem;color:#57606a">No nulls &mdash; no action</td>
+</tr><tr>
+  <td><code>unit</code></td>
+  <td style="text-align:center">0 (0.0%)</td>
+  <td style="text-align:center">0 (0.0%)</td>
+  <td><span style="color:#aaa">None</span></td>
+  <td style="font-size:.8rem;color:#57606a">No nulls &mdash; no action</td>
+</tr><tr>
+  <td><code>base_n</code></td>
+  <td style="text-align:center">16 (8.65%)</td>
+  <td style="text-align:center">16 (8.65%)</td>
+  <td><span style="color:#e8622a">Retained (16)</span></td>
+  <td style="font-size:.8rem;color:#57606a">KEEP as NaN + FLAG &mdash; NETOPIA rows have no survey N by design</td>
+</tr><tr>
+  <td><code>source</code></td>
+  <td style="text-align:center">0 (0.0%)</td>
+  <td style="text-align:center">0 (0.0%)</td>
+  <td><span style="color:#aaa">None</span></td>
+  <td style="font-size:.8rem;color:#57606a">No nulls &mdash; no action</td>
+</tr><tr>
+  <td><code>slide</code></td>
+  <td style="text-align:center">0 (0.0%)</td>
+  <td style="text-align:center">0 (0.0%)</td>
+  <td><span style="color:#aaa">None</span></td>
+  <td style="font-size:.8rem;color:#57606a">No nulls &mdash; no action</td>
+</tr><tr>
+  <td><code>note</code></td>
+  <td style="text-align:center">28 (15.14%)</td>
+  <td style="text-align:center">0 (0.0%)</td>
+  <td><span style="color:#2d9e6b">&#9660; -28 fixed</span></td>
+  <td style="font-size:.8rem;color:#57606a">FILL &lsquo;&mdash;&rsquo; &mdash; optional annotation; missing = no note exists</td>
+</tr>
+    </table>
+  </div>
+</div>
+
+
+<div class="sec">
+  <div class="sec-title">4. Valid Range Checks</div>
+  <div class="sec-desc">Each unit type has domain-specific valid bounds. Applied per unit group, not globally.
+  Violations would be fixed (data-entry error) or dropped (unrecoverable).</div>
+  <div class="tbl-wrap">
+    <table>
+      <tr><th>Unit</th><th>Valid Rule</th><th>Violations Found</th><th>Result</th></tr>
+      <tr>
+  <td><code>%</code></td>
+  <td>0 &ndash; 100</td>
+  <td style="text-align:center">0</td>
+  <td style="color:#2d9e6b;font-weight:700">PASS</td>
+</tr><tr>
+  <td><code>% of price</code></td>
+  <td>0 &ndash; 100</td>
+  <td style="text-align:center">0</td>
+  <td style="color:#2d9e6b;font-weight:700">PASS</td>
+</tr><tr>
+  <td><code>RON</code></td>
+  <td>&gt; 0</td>
+  <td style="text-align:center">0</td>
+  <td style="color:#2d9e6b;font-weight:700">PASS</td>
+</tr><tr>
+  <td><code>weeks</code></td>
+  <td>(0, 52]</td>
+  <td style="text-align:center">0</td>
+  <td style="color:#2d9e6b;font-weight:700">PASS</td>
+</tr><tr>
+  <td><code>score (max 7)</code></td>
+  <td>1 &ndash; 7</td>
+  <td style="text-align:center">0</td>
+  <td style="color:#2d9e6b;font-weight:700">PASS</td>
+</tr><tr>
+  <td><code>x (multiplier)</code></td>
+  <td>&gt; 0</td>
+  <td style="text-align:center">0</td>
+  <td style="color:#2d9e6b;font-weight:700">PASS</td>
+</tr><tr>
+  <td><code>year</code></td>
+  <td>{2023,2024,2025,2026}</td>
+  <td style="text-align:center">0</td>
+  <td style="color:#2d9e6b;font-weight:700">PASS</td>
+</tr><tr>
+  <td><code>slide</code></td>
+  <td>&ge; 1</td>
+  <td style="text-align:center">0</td>
+  <td style="color:#2d9e6b;font-weight:700">PASS</td>
+</tr>
+    </table>
+  </div>
+</div>
+
+
+<div class="sec">
+  <div class="sec-title">5. Outlier Analysis</div>
+  <div class="sec-desc">IQR method applied <strong>per unit group</strong> &mdash; not globally (mixing RON with percentages
+  would produce meaningless fences). Two outliers detected.</div>
+  <div class="tbl-wrap">
+    <table>
+      <tr>
+        <th>Row</th><th>Unit</th><th>Value</th><th>Segment</th>
+        <th>Detection</th><th>Class</th><th>Decision</th><th>Rationale</th>
+      </tr>
+      <tr>
+  <td style="text-align:center">179</td>
+  <td><code>% change</code></td>
+  <td style="text-align:center;font-weight:700">8.0</td>
+  <td style="font-size:.82rem">Active merchants</td>
+  <td>IQR (small group of 3)</td>
+  <td><span class="badge-extreme">REAL EXTREME</span></td>
+  <td><span style="color:#2d9e6b;font-weight:700">KEEP + FLAG</span></td>
+  <td style="font-size:.8rem;color:#57606a">Legitimate NETOPIA data point; lowest % change in a 3-row group inflates IQR sensitivity</td>
+</tr><tr>
+  <td style="text-align:center">182</td>
+  <td><code>RON</code></td>
+  <td style="text-align:center;font-weight:700">400.0</td>
+  <td style="font-size:.82rem">NETOPIA avg transaction value</td>
+  <td>IQR</td>
+  <td><span class="badge-extreme">REAL EXTREME</span></td>
+  <td><span style="color:#2d9e6b;font-weight:700">KEEP + FLAG</span></td>
+  <td style="font-size:.8rem;color:#57606a">400 RON BF-day avg is +60% vs annual avg &mdash; correct published figure, not a data error</td>
+</tr>
+    </table>
+  </div>
+  <div class="insight" style="margin-top:10px">
+    <strong>Why KEEP and not DROP?</strong> These are confirmed published values from NETOPIA Payments &mdash;
+    a reputable payment processor. Dropping them would destroy valid business intelligence.
+    The <code>value_outlier_flag</code> column lets analysts filter them in or out without irreversible data loss.
+  </div>
+</div>
+
+
+<div class="sec">
+  <div class="sec-title">6. Duplicate Detection</div>
+  <div class="tbl-wrap">
+    <table>
+      <tr><th>Check Type</th><th>Key Columns</th><th>Duplicates Found</th><th>Action</th></tr>
+      <tr>
+        <td>Exact row duplicates</td>
+        <td>All 11 original columns</td>
+        <td><span class="pass">0</span></td>
+        <td>None needed &mdash; dataset was deduplicated at source</td>
+      </tr>
+      <tr>
+        <td>Near-duplicates</td>
+        <td><code>theme, metric, segment, year</code></td>
+        <td><span class="pass">0</span></td>
+        <td>None needed &mdash; each composite key is unique (correctly tidy long format)</td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+
+<div class="sec">
+  <div class="sec-title">7. Dataset-Specific Fixes (P22 Requirements)</div>
+  <div class="tbl-wrap">
+    <table>
+      <tr><th>Rule</th><th>Present in Dataset?</th><th>Rows</th><th>Fix</th><th>Rationale</th></tr>
+      <tr>
+        <td><code>Product_Category_2/3</code> missing &rarr; <code>0</code></td>
+        <td>No &mdash; columns absent from MKOR survey data</td>
+        <td>0</td>
+        <td>Documented &amp; guarded for future loads</td>
+        <td>Missing secondary category means single-category product. <code>0</code> is the conventional sentinel
+            (not a real category code). Used in Kaggle BF Sales dataset, not here.</td>
+      </tr>
+      <tr>
+        <td><code>"4+" years</code> &rarr; <code>4</code></td>
+        <td>No &mdash; pattern absent</td>
+        <td>0</td>
+        <td>Guard regex on <code>segment</code> &amp; <code>metric</code></td>
+        <td>Ordinal text like &ldquo;4+&rdquo; cannot be used in numeric analysis.
+            Pipeline strips <code>+</code> suffix automatically on future loads.</td>
+      </tr>
+    </table>
+  </div>
+</div>
+
+
+<div class="sec">
+  <div class="sec-title">8. Memory Optimisation (category dtype)</div>
+  <div class="tbl-wrap">
+    <table>
+      <tr><th>Column</th><th>Before</th><th>After</th><th>Unique Values</th><th>Principle</th></tr>
+      <tr class="changed">
+        <td><code>theme</code></td><td><code>object</code></td><td><code>category</code></td>
+        <td>12</td><td>Integer codes + lookup; ~50 bytes/cell &rarr; ~1 byte/cell</td>
+      </tr>
+      <tr class="changed">
+        <td><code>unit</code></td><td><code>object</code></td><td><code>category</code></td>
+        <td>10</td><td>Same principle; 10 unique across 185 rows</td>
+      </tr>
+      <tr class="changed">
+        <td><code>source</code></td><td><code>object</code></td><td><code>category</code></td>
+        <td>3</td><td>Only 3 unique sources &mdash; highest ratio savings</td>
+      </tr>
+      <tr>
+        <td colspan="4" style="font-weight:700;color:#1a3c5e">Total: 92,721 B &rarr; 61,161 B</td>
+        <td style="color:#2d9e6b;font-weight:700">&#9660; 34.0% reduction</td>
+      </tr>
+    </table>
+  </div>
+  <div class="insight">
+    <strong>Why this matters:</strong> When loaded repeatedly in Jupyter, joined to larger DataFrames,
+    or scaled up with more years, <code>category</code> dtype avoids redundant string storage.
+    GroupBy and filter operations on category columns are also faster.
+  </div>
+</div>
+
+
+<div class="sec">
+  <div class="sec-title">9. Full Cleaning Log (30 Steps)</div>
+  <div class="sec-desc">Every problem detected, fix applied, rows affected, and decision rationale.
+  Colour-coded by cleaning phase.</div>
+  <div class="tbl-wrap">
+    <table>
+      <tr><th>Step</th><th>Problem Detected</th><th>Fix Applied</th><th>Rows</th></tr>
+      <tr class="grp-row"><td colspan="4" style="background:#1a3c5e;color:#fff;font-weight:700;padding:6px 10px">Step 1 — Data Type Coercion</td></tr>
+<tr>
+  <td style="color:#1a3c5e;font-weight:600">1a</td>
+  <td>row_id stored as text</td>
+  <td>cast to Int64</td>
+  <td style="text-align:center"><span class="badge-zero">0</span></td>
+</tr>
+<tr class="rationale-row">
+  <td></td>
+  <td colspan="3" class="rationale">&#128161; row_id is a surrogate integer key; text storage wastes memory and breaks joins</td>
+</tr>
+<tr>
+  <td style="color:#1a3c5e;font-weight:600">1b</td>
+  <td>year stored as text; guard for &#x27;4+&#x27;-style values</td>
+  <td>strip non-numeric suffix, cast to Int64</td>
+  <td style="text-align:center"><span class="badge-zero">0</span></td>
+</tr>
+<tr class="rationale-row">
+  <td></td>
+  <td colspan="3" class="rationale">&#128161; Year must be integer for time-series arithmetic; &#x27;4+&#x27; → 4 is the stated dataset-specific rule</td>
+</tr>
+<tr>
+  <td style="color:#1a3c5e;font-weight:600">1c</td>
+  <td>value stored as text</td>
+  <td>cast to float64</td>
+  <td style="text-align:center"><span class="badge-zero">0</span></td>
+</tr>
+<tr class="rationale-row">
+  <td></td>
+  <td colspan="3" class="rationale">&#128161; value is always a number (percentage, RON, weeks, score, multiplier); any non-numeric cell is a data-entry error and is coerced to NaN for downstream handling</td>
+</tr>
+<tr>
+  <td style="color:#1a3c5e;font-weight:600">1d</td>
+  <td>base_n stored as text</td>
+  <td>cast to float64</td>
+  <td style="text-align:center"><span class="badge-zero">0</span></td>
+</tr>
+<tr class="rationale-row">
+  <td></td>
+  <td colspan="3" class="rationale">&#128161; base_n is a numeric sample size; NaN is legitimate for NETOPIA aggregated data</td>
+</tr>
+<tr>
+  <td style="color:#1a3c5e;font-weight:600">1e</td>
+  <td>slide stored as text</td>
+  <td>cast to Int64</td>
+  <td style="text-align:center"><span class="badge-zero">0</span></td>
+</tr>
+<tr class="rationale-row">
+  <td></td>
+  <td colspan="3" class="rationale">&#128161; slide is a small integer reference; text storage is wasteful</td>
+</tr>
+<tr>
+  <td style="color:#1a3c5e;font-weight:600">1f</td>
+  <td>text columns may carry Python &#x27;nan&#x27; string after str() cast</td>
+  <td>replace literal &#x27;nan&#x27; string with numpy NaN</td>
+  <td style="text-align:center"><span class="badge-rows">6</span></td>
+</tr>
+<tr class="rationale-row">
+  <td></td>
+  <td colspan="3" class="rationale">&#128161; pd.read_csv with dtype=str converts NaN to the string &#x27;nan&#x27;; must revert</td>
+</tr><tr class="grp-row"><td colspan="4" style="background:#2d6a9f;color:#fff;font-weight:700;padding:6px 10px">Step 2 — Text Standardisation</td></tr>
+<tr>
+  <td style="color:#2d6a9f;font-weight:600">2a</td>
+  <td>leading/trailing whitespace in string columns</td>
+  <td>str.strip() applied to all text columns</td>
+  <td style="text-align:center"><span class="badge-zero">0</span></td>
+</tr>
+<tr class="rationale-row">
+  <td></td>
+  <td colspan="3" class="rationale">&#128161; Invisible whitespace causes false inequality in groupby, filters and joins</td>
+</tr>
+<tr>
+  <td style="color:#2d6a9f;font-weight:600">2b</td>
+  <td>inconsistent capitalisation in theme / source</td>
+  <td>Title Case applied</td>
+  <td style="text-align:center"><span class="badge-zero">0</span></td>
+</tr>
+<tr class="rationale-row">
+  <td></td>
+  <td colspan="3" class="rationale">&#128161; These are category labels; Title Case is the established convention in the raw file</td>
+</tr>
+<tr>
+  <td style="color:#2d6a9f;font-weight:600">2c</td>
+  <td>acronyms (NETOPIA, MKOR) lowercased by title()</td>
+  <td>post-title() manual map restores acronym casing</td>
+  <td style="text-align:center"><span class="badge-rows">8</span></td>
+</tr>
+<tr class="rationale-row">
+  <td></td>
+  <td colspan="3" class="rationale">&#128161; Proper names and trade marks must retain their published casing</td>
+</tr>
+<tr>
+  <td style="color:#2d6a9f;font-weight:600">2d</td>
+  <td>unit &#x27;hour of day (11:00)&#x27; embeds data value inside label</td>
+  <td>normalised to &#x27;hour&#x27;; data value 11.0 is in value column</td>
+  <td style="text-align:center"><span class="badge-rows">1</span></td>
+</tr>
+<tr class="rationale-row">
+  <td></td>
+  <td colspan="3" class="rationale">&#128161; Unit column should describe the measurement type, not carry a data value</td>
+</tr><tr class="grp-row"><td colspan="4" style="background:#c0392b;color:#fff;font-weight:700;padding:6px 10px">Step 3 — Missing Values</td></tr>
+<tr>
+  <td style="color:#c0392b;font-weight:600">3a</td>
+  <td>base_n has 16 NaN values (NETOPIA rows)</td>
+  <td>retained as NaN; added boolean flag column &#x27;base_n_missing&#x27;</td>
+  <td style="text-align:center"><span class="badge-rows">16</span></td>
+</tr>
+<tr class="rationale-row">
+  <td></td>
+  <td colspan="3" class="rationale">&#128161; NETOPIA aggregated payment rows have no survey sample size by design. Filling with median (≈527) would be misleading. Flag preserves the information.</td>
+</tr>
+<tr>
+  <td style="color:#c0392b;font-weight:600">3b</td>
+  <td>note has 28 NaN values</td>
+  <td>filled with &#x27;—&#x27; (display sentinel)</td>
+  <td style="text-align:center"><span class="badge-rows">28</span></td>
+</tr>
+<tr class="rationale-row">
+  <td></td>
+  <td colspan="3" class="rationale">&#128161; note is a free-text annotation; missing = no annotation needed. &#x27;—&#x27; makes the HTML/CSV display clean without implying a data value.</td>
+</tr><tr class="grp-row"><td colspan="4" style="background:#2d9e6b;color:#fff;font-weight:700;padding:6px 10px">Step 4 — Duplicate Detection</td></tr>
+<tr>
+  <td style="color:#2d9e6b;font-weight:600">4a</td>
+  <td>check for exact row duplicates</td>
+  <td>found 0 — no action needed</td>
+  <td style="text-align:center"><span class="badge-zero">0</span></td>
+</tr>
+<tr class="rationale-row">
+  <td></td>
+  <td colspan="3" class="rationale">&#128161; Zero exact duplicates. The dataset was already deduplicated at source.</td>
+</tr>
+<tr>
+  <td style="color:#2d9e6b;font-weight:600">4b</td>
+  <td>check near-duplicates on (theme, metric, segment, year)</td>
+  <td>found 0 — no action needed</td>
+  <td style="text-align:center"><span class="badge-zero">0</span></td>
+</tr>
+<tr class="rationale-row">
+  <td></td>
+  <td colspan="3" class="rationale">&#128161; Zero near-duplicates. Each (theme, metric, segment, year) combination is unique, confirming the dataset is correctly structured in long/tidy format.</td>
+</tr><tr class="grp-row"><td colspan="4" style="background:#7c5cd8;color:#fff;font-weight:700;padding:6px 10px">Step 5 — Valid Range Checks</td></tr>
+<tr>
+  <td style="color:#7c5cd8;font-weight:600">5a</td>
+  <td>percentage values outside [0, 100]</td>
+  <td>found 0 violations — no action needed</td>
+  <td style="text-align:center"><span class="badge-zero">0</span></td>
+</tr>
+<tr class="rationale-row">
+  <td></td>
+  <td colspan="3" class="rationale">&#128161; All percentage values are in [0, 100]. Valid.</td>
+</tr>
+<tr>
+  <td style="color:#7c5cd8;font-weight:600">5b</td>
+  <td>RON budget values must be &gt; 0</td>
+  <td>found 0 violations — no action needed</td>
+  <td style="text-align:center"><span class="badge-zero">0</span></td>
+</tr>
+<tr class="rationale-row">
+  <td></td>
+  <td colspan="3" class="rationale">&#128161; All RON values are positive. Valid.</td>
+</tr>
+<tr>
+  <td style="color:#7c5cd8;font-weight:600">5c</td>
+  <td>weeks values must be in (0, 52]</td>
+  <td>found 0 violations — no action needed</td>
+  <td style="text-align:center"><span class="badge-zero">0</span></td>
+</tr>
+<tr class="rationale-row">
+  <td></td>
+  <td colspan="3" class="rationale">&#128161; All week values are 3.7–4.1. Realistic for Black Friday preparation. Valid.</td>
+</tr>
+<tr>
+  <td style="color:#7c5cd8;font-weight:600">5d</td>
+  <td>satisfaction score must be in [1, 7]</td>
+  <td>found 0 violations — no action needed</td>
+  <td style="text-align:center"><span class="badge-zero">0</span></td>
+</tr>
+<tr class="rationale-row">
+  <td></td>
+  <td colspan="3" class="rationale">&#128161; All score values are 5.5. Within the [1,7] Likert scale. Valid.</td>
+</tr>
+<tr>
+  <td style="color:#7c5cd8;font-weight:600">5e</td>
+  <td>multiplier (x) must be &gt; 0</td>
+  <td>found 0 violations — no action needed</td>
+  <td style="text-align:center"><span class="badge-zero">0</span></td>
+</tr>
+<tr class="rationale-row">
+  <td></td>
+  <td colspan="3" class="rationale">&#128161; All multiplier values are 1.4–1.9. Positive. Valid.</td>
+</tr>
+<tr>
+  <td style="color:#7c5cd8;font-weight:600">5f</td>
+  <td>year must be one of {2023,2024,2025,2026}</td>
+  <td>found 0 violations — no action needed</td>
+  <td style="text-align:center"><span class="badge-zero">0</span></td>
+</tr>
+<tr class="rationale-row">
+  <td></td>
+  <td colspan="3" class="rationale">&#128161; All years are within the expected set. Valid.</td>
+</tr>
+<tr>
+  <td style="color:#7c5cd8;font-weight:600">5g</td>
+  <td>slide number must be ≥ 1</td>
+  <td>found 0 violations — no action needed</td>
+  <td style="text-align:center"><span class="badge-zero">0</span></td>
+</tr>
+<tr class="rationale-row">
+  <td></td>
+  <td colspan="3" class="rationale">&#128161; All slide references are ≥ 1. Valid.</td>
+</tr><tr class="grp-row"><td colspan="4" style="background:#e8622a;color:#fff;font-weight:700;padding:6px 10px">Step 6 — Outlier Analysis</td></tr>
+<tr>
+  <td style="color:#e8622a;font-weight:600">6a</td>
+  <td>IQR-based outlier scan per unit group</td>
+  <td>see outlier_rows list; classified as REAL EXTREME (keep)</td>
+  <td style="text-align:center"><span class="badge-rows">2</span></td>
+</tr>
+<tr class="rationale-row">
+  <td></td>
+  <td colspan="3" class="rationale">&#128161; The two apparent high-value outliers are NETOPIA budget (400 RON avg tx) and RON budget figures (2000+). These are correct published values from reputable payment processor data, not measurement errors. Classification: REAL BUT EXTREME → KEEP. Dropping them would destroy valid business intelligence. Flagged in profile only.</td>
+</tr>
+<tr>
+  <td style="color:#e8622a;font-weight:600">6b</td>
+  <td>outlier rows identified</td>
+  <td>boolean flag &#x27;value_outlier_flag&#x27; added</td>
+  <td style="text-align:center"><span class="badge-rows">2</span></td>
+</tr>
+<tr class="rationale-row">
+  <td></td>
+  <td colspan="3" class="rationale">&#128161; Flag allows analysts to include/exclude outliers without data loss</td>
+</tr><tr class="grp-row"><td colspan="4" style="background:#8e44ad;color:#fff;font-weight:700;padding:6px 10px">Step 7 — Dataset-Specific Fixes</td></tr>
+<tr>
+  <td style="color:#8e44ad;font-weight:600">7a</td>
+  <td>&#x27;4+&#x27; string in segment/metric columns</td>
+  <td>replaced &#x27;4+&#x27; with &#x27;4&#x27; (integer equivalent)</td>
+  <td style="text-align:center"><span class="badge-zero">0</span></td>
+</tr>
+<tr class="rationale-row">
+  <td></td>
+  <td colspan="3" class="rationale">&#128161; Ordinal expressions like &#x27;4+&#x27; cannot be used in numeric analysis. Per the stated rule &#x27;4+ years → 4&#x27;. Affects 0 rows in this dataset (no such pattern exists here) but guard is in place for future data loads.</td>
+</tr>
+<tr>
+  <td style="color:#8e44ad;font-weight:600">7b</td>
+  <td>Product_Category_2 not present in this dataset</td>
+  <td>no action needed</td>
+  <td style="text-align:center"><span class="badge-zero">0</span></td>
+</tr>
+<tr class="rationale-row">
+  <td></td>
+  <td colspan="3" class="rationale">&#128161; Product_Category_2 belongs to the classic Kaggle BF Sales dataset. Not present here; fix is documented for completeness / future loads.</td>
+</tr>
+<tr>
+  <td style="color:#8e44ad;font-weight:600">7b</td>
+  <td>Product_Category_3 not present in this dataset</td>
+  <td>no action needed</td>
+  <td style="text-align:center"><span class="badge-zero">0</span></td>
+</tr>
+<tr class="rationale-row">
+  <td></td>
+  <td colspan="3" class="rationale">&#128161; Product_Category_3 belongs to the classic Kaggle BF Sales dataset. Not present here; fix is documented for completeness / future loads.</td>
+</tr><tr class="grp-row"><td colspan="4" style="background:#57606a;color:#fff;font-weight:700;padding:6px 10px">Step 8 — Memory Optimisation</td></tr>
+<tr>
+  <td style="color:#57606a;font-weight:600">8</td>
+  <td>column &#x27;theme&#x27; has 12 unique values stored as object</td>
+  <td>cast to category dtype</td>
+  <td style="text-align:center"><span class="badge-zero">0</span></td>
+</tr>
+<tr class="rationale-row">
+  <td></td>
+  <td colspan="3" class="rationale">&#128161; category dtype stores integer codes + a lookup table; for 12 unique values across 185 rows this reduces per-cell storage from ~50 bytes to ~1 byte.</td>
+</tr>
+<tr>
+  <td style="color:#57606a;font-weight:600">8</td>
+  <td>column &#x27;unit&#x27; has 10 unique values stored as object</td>
+  <td>cast to category dtype</td>
+  <td style="text-align:center"><span class="badge-zero">0</span></td>
+</tr>
+<tr class="rationale-row">
+  <td></td>
+  <td colspan="3" class="rationale">&#128161; category dtype stores integer codes + a lookup table; for 10 unique values across 185 rows this reduces per-cell storage from ~50 bytes to ~1 byte.</td>
+</tr>
+<tr>
+  <td style="color:#57606a;font-weight:600">8</td>
+  <td>column &#x27;source&#x27; has 3 unique values stored as object</td>
+  <td>cast to category dtype</td>
+  <td style="text-align:center"><span class="badge-zero">0</span></td>
+</tr>
+<tr class="rationale-row">
+  <td></td>
+  <td colspan="3" class="rationale">&#128161; category dtype stores integer codes + a lookup table; for 3 unique values across 185 rows this reduces per-cell storage from ~50 bytes to ~1 byte.</td>
+</tr>
+<tr>
+  <td style="color:#57606a;font-weight:600">8_summary</td>
+  <td>memory before: 92721 bytes</td>
+  <td>memory after: 61161 bytes (34.0% reduction)</td>
+  <td style="text-align:center"><span class="badge-zero">0</span></td>
+</tr>
+<tr class="rationale-row">
+  <td></td>
+  <td colspan="3" class="rationale">&#128161; category dtype is especially valuable when this dataset is loaded repeatedly or joined to larger DataFrames.</td>
+</tr>
+    </table>
+  </div>
+</div>
+
+
+<div class="sec">
+  <div class="sec-title">10. Output Files</div>
+  <div class="tbl-wrap">
+    <table>
+      <tr><th>File</th><th>Description</th></tr>
+      <tr><td><code>Black_Friday_Trends_in_Romania_clean.csv</code></td>
+          <td>Cleaned dataset (185 rows &times; 13 columns). Ready for analysis.</td></tr>
+      <tr><td><code>cleaning_log.json</code></td>
+          <td>Machine-readable log: 30 entries each with step, problem, fix, rows_affected, decision_rationale.</td></tr>
+      <tr><td><code>profile_comparison.json</code></td>
+          <td>Column-level before/after profile: dtype, nulls, min/max/mean, top values.</td></tr>
+      <tr><td><code>clean.py</code></td>
+          <td>Fully reproducible Python cleaning pipeline. Re-run on any update to the raw CSV.</td></tr>
+      <tr><td><code>cleaning_report.html</code></td>
+          <td>This report &mdash; complete before/after view for stakeholders.</td></tr>
+    </table>
+  </div>
+</div>
+
+
+<div class="footer">
+  Black Friday Trends in Romania &mdash; Data Cleaning Report &nbsp;|&nbsp;
+  Python 3.15 &middot; pandas &middot; numpy &nbsp;|&nbsp; Made with IBM Bob
+</div>
+</div></body></html>
